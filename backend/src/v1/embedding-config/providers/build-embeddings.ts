@@ -35,8 +35,9 @@ export const EMBEDDING_PROVIDERS = [
 // of memory for processes that never touch it.
 //
 // "voyage" covers what most people mean by "Anthropic embeddings" -
-// Anthropic has no native embeddings API. Ships under @langchain/mongodb
-// because MongoDB acquired Voyage AI in Feb 2025 - see the plan doc.
+// Anthropic has no native embeddings API. Its client is our own
+// (voyage-embeddings.ts), not LangChain's, which ships in @langchain/mongodb
+// with the whole MongoDB driver.
 export async function buildEmbeddings(
   provider: string,
   credentials: Record<string, any>,
@@ -71,11 +72,11 @@ export async function buildEmbeddings(
     }
 
     case 'voyage': {
-      const { VoyageEmbeddings } = await import('@langchain/mongodb');
+      const { VoyageEmbeddings } = await import('./voyage-embeddings');
       return new VoyageEmbeddings({
         apiKey: credentials.apiKey,
-        modelName: config.model,
-        ...(config.baseUrl ? { basePath: config.baseUrl } : {}),
+        model: config.model,
+        ...(config.baseUrl ? { baseUrl: config.baseUrl } : {}),
       });
     }
 
