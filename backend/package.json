@@ -159,11 +159,17 @@
       "gaxios>uuid": "^11.1.1",
       "googleapis-common>uuid": "^11.1.1",
       "ftp-srv>ip": "npm:neoip@^3.1.0",
-      "@jest/reporters>glob": "^14.0.2",
-      "test-exclude>glob": "^14.0.2",
-      "jest-config>glob": "^14.0.2",
-      "test-exclude>minimatch": "^11.0.1",
-      "jest-runtime>glob": "^14.0.2"
+      "@jest/reporters>glob": "^14.0.9",
+      "test-exclude>glob": "^14.0.9",
+      "jest-config>glob": "^14.0.9",
+      "test-exclude>minimatch": "^11.0.25",
+      "jest-runtime>glob": "^14.0.9",
+      "ws@8": "^8.23.4",
+      "hono": "^4.13.26",
+      "axios": "^1.22.0",
+      "js-yaml@3": "^3.15.3",
+      "js-yaml@4": "^4.3.3",
+      "minimatch@11": "^11.0.25"
     }
   }
 }
