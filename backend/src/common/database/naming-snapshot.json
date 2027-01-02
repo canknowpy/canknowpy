@@ -1071,7 +1071,6 @@
       "createdAt": "created_at",
       "id": "id",
       "lastStep": "last_step",
-      "organizationId": "organization_id",
       "status": "status",
       "tutorialName": "tutorial_name",
       "updatedAt": "updated_at",
@@ -1089,16 +1088,9 @@
         ]
       },
       {
-        "name": "IDX_tutorial_status_organization_id",
-        "columns": [
-          "organization_id"
-        ]
-      },
-      {
-        "name": "UQ_tutorial_status_user_id_organization_id_tutorial_name",
+        "name": "UQ_tutorial_status_user_id_tutorial_name",
         "columns": [
           "user_id",
-          "organization_id",
           "tutorial_name"
         ]
       }
